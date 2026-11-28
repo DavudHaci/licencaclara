@@ -5,6 +5,7 @@ import { guidePages } from "./guides.mjs";
 import { layout, siteIsIndexable } from "./layout.mjs";
 import {
   byLicense,
+  availableOnMobile,
   canLink,
   hostOf,
   licenseCell,
@@ -85,7 +86,7 @@ function rows(list) {
   return list
     .map((op) => {
       const tags = tagsFor(op).join(" ");
-      return `<tr data-tags="${esc(tags)}">
+      return `<tr data-tags="${esc(tags)}" data-mobile="${availableOnMobile(op) ? "true" : "false"}">
         <th scope="row"><a href="/operadores/${esc(op.slug)}/">${esc(op.brand)}</a></th>
         <td>${esc(op.entity)}</td>
         <td>${licenseCell(op.sportsLicense, op.sportsStatus)}</td>
@@ -98,7 +99,7 @@ function rows(list) {
 }
 
 function table(list, caption, id) {
-  return `<div class="table-wrap">
+  return `<div class="table-wrap" data-brand-group>
     <table id="${id}">
       <caption>${caption}</caption>
       <thead>
@@ -125,6 +126,41 @@ function filters(buttons, tableId) {
     )
     .join("");
   return `<div class="filters" data-filter-group="#${tableId}">${items}</div>`;
+}
+
+function brandCards(list) {
+  return list
+    .map((op) => {
+      const mobile = availableOnMobile(op) ? "true" : "false";
+      const license = op.gamesLicense || op.sportsLicense || op.bingoLicense;
+      const visit = canLink(op)
+        ? `<a class="button" data-outbound href="${esc(outboundUrl(op))}" rel="${op.affiliateUrl ? "sponsored noopener noreferrer" : "noopener noreferrer"}" target="_blank">Abrir</a>`
+        : `<a class="button secondary" href="/operadores/${esc(op.slug)}/">Ficha</a>`;
+      return `<article class="brand-card" data-mobile="${mobile}">
+        <div>
+          <strong>${esc(op.brand)}</strong>
+          <span class="mono">${esc(licenseNo(license))}</span>
+        </div>
+        ${visit}
+      </article>`;
+    })
+    .join("");
+}
+
+function mobileSheet(list) {
+  return `<div id="mobile-sheet" class="mobile-sheet" hidden>
+    <div class="mobile-sheet-bar">
+      <span class="age-badge">18+</span>
+      <strong>Licença Clara</strong>
+      <button type="button" id="mobile-sheet-close">Guia</button>
+    </div>
+    <p class="kicker">Telemóvel</p>
+    <h2>Operadores com licença</h2>
+    <p class="muted">Lista curta das marcas. O jogo é proibido a menores e pode causar dependência. <a href="tel:1414">Linha 1414</a>.</p>
+    <div class="brand-list" data-brand-group>
+      ${brandCards(list)}
+    </div>
+  </div>`;
 }
 
 function outbound(op) {
@@ -212,6 +248,7 @@ pages.push({
   title: "Operadores de jogo online licenciados em Portugal",
   description: "Guia da lista pública do SRIJ: casinos, apostas à cota, póquer e bingo. Sem notas, sem bónus e só com entidades licenciadas.",
   body: `
+    ${mobileSheet(sorted)}
     <section class="hero">
       <div>
         <p class="kicker">Lista pública · 3 de agosto de 2026</p>

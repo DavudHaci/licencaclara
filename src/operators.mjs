@@ -34,6 +34,10 @@ export function canLink(op) {
   return [op.sportsStatus, op.gamesStatus, op.bingoStatus || "nenhuma"].includes("ativa");
 }
 
+export function availableOnMobile(op) {
+  return op.isMobile !== false;
+}
+
 export function hostOf(url) {
   return new URL(url).hostname.replace(/^www\./, "").toLowerCase();
 }
