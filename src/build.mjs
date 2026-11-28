@@ -134,12 +134,12 @@ function brandCards(list) {
       const mobile = availableOnMobile(op) ? "true" : "false";
       const license = op.gamesLicense || op.sportsLicense || op.bingoLicense;
       const visit = canLink(op)
-        ? `<a class="button" data-outbound href="${esc(outboundUrl(op))}" rel="${op.affiliateUrl ? "sponsored noopener noreferrer" : "noopener noreferrer"}" target="_blank">Abrir</a>`
-        : `<a class="button secondary" href="/operadores/${esc(op.slug)}/">Ficha</a>`;
+        ? `<a class="button" data-outbound href="${esc(outboundUrl(op))}" rel="${op.affiliateUrl ? "sponsored noopener noreferrer" : "noopener noreferrer"}" target="_blank">Visitar site</a>`
+        : `<a class="button secondary" href="/operadores/${esc(op.slug)}/">Ver ficha</a>`;
       return `<article class="brand-card" data-mobile="${mobile}">
-        <div>
+        <div class="brand-card-top">
           <strong>${esc(op.brand)}</strong>
-          <span class="mono">${esc(licenseNo(license))}</span>
+          <span>Licença ${esc(licenseNo(license))}</span>
         </div>
         ${visit}
       </article>`;
@@ -150,13 +150,20 @@ function brandCards(list) {
 function mobileSheet(list) {
   return `<div id="mobile-sheet" class="mobile-sheet" hidden>
     <div class="mobile-sheet-bar">
-      <span class="age-badge">18+</span>
-      <strong>Licença Clara</strong>
-      <button type="button" id="mobile-sheet-close">Guia</button>
+      <a class="mobile-brand" href="/">
+        <span class="mobile-mark" aria-hidden="true"></span>
+        <span><b>Licença</b> Clara</span>
+      </a>
+      <button type="button" id="mobile-sheet-close" aria-label="Abrir o guia completo">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    <p class="kicker">Telemóvel</p>
-    <h2>Operadores com licença</h2>
-    <p class="muted">Lista curta das marcas. O jogo é proibido a menores e pode causar dependência. <a href="tel:1414">Linha 1414</a>.</p>
+    <h2>Operadores de jogo online licenciados em Portugal</h2>
+    <p>A lista pública do SRIJ, em formato curto. Sem notas e sem ofertas que não verificámos. O jogo é só para maiores de 18 anos. <a href="tel:1414">Linha 1414</a>.</p>
+    <div class="mobile-pills">
+      <span>Licenciados SRIJ</span>
+      <span>18+</span>
+    </div>
     <div class="brand-list" data-brand-group>
       ${brandCards(list)}
     </div>
