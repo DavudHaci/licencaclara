@@ -28,6 +28,33 @@ document.getElementById("age-decline")?.addEventListener("click", () => {
   pending.href = "";
 });
 
+const mobileQuery = window.matchMedia("(max-width: 800px)");
+
+function syncMobileBrands() {
+  const mobile = mobileQuery.matches;
+  document.querySelectorAll("[data-brand-group]").forEach((group) => {
+    const items = [...group.querySelectorAll("[data-mobile]")];
+    const hasMobileBrand = items.some((item) => item.dataset.mobile === "true");
+    items.forEach((item) => {
+      const allowed = item.dataset.mobile === "true" || !hasMobileBrand;
+      item.hidden = mobile ? !allowed : false;
+    });
+  });
+  const sheet = document.getElementById("mobile-sheet");
+  if (!sheet) return;
+  const dismissed = sessionStorage.getItem("lc-mobile-sheet") === "1";
+  if (mobile && !dismissed) sheet.hidden = false;
+  else sheet.hidden = true;
+}
+
+mobileQuery.addEventListener("change", syncMobileBrands);
+document.getElementById("mobile-sheet-close")?.addEventListener("click", () => {
+  sessionStorage.setItem("lc-mobile-sheet", "1");
+  const sheet = document.getElementById("mobile-sheet");
+  if (sheet) sheet.hidden = true;
+});
+syncMobileBrands();
+
 document.querySelectorAll("[data-filter-group]").forEach((group) => {
   const buttons = [...group.querySelectorAll("[data-filter]")];
   const table = document.querySelector(group.dataset.filterGroup);
@@ -40,10 +67,14 @@ document.querySelectorAll("[data-filter-group]").forEach((group) => {
       buttons.forEach((item) => item.setAttribute("aria-pressed", "false"));
       button.setAttribute("aria-pressed", "true");
       const value = button.dataset.filter;
+      const mobile = mobileQuery.matches;
+      const hasMobileBrand = rows.some((row) => row.dataset.mobile === "true");
       let visible = 0;
       rows.forEach((row) => {
         const tags = (row.dataset.tags || "").split(" ");
-        const show = value === "todos" || tags.includes(value);
+        const matchesFilter = value === "todos" || tags.includes(value);
+        const allowedOnScreen = !mobile || row.dataset.mobile === "true" || !hasMobileBrand;
+        const show = matchesFilter && allowedOnScreen;
         row.hidden = !show;
         if (show) visible += 1;
       });

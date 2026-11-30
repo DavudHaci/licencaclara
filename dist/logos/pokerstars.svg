@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 56" role="img" aria-label="PokerStars">
+  <rect width="180" height="56" rx="12" fill="#141414"/>
+  <rect x="1.5" y="1.5" width="177" height="53" rx="10.5" fill="none" stroke="#d91c24" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="90" y="29" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-family="Outfit, system-ui, -apple-system, sans-serif" font-weight="700" font-size="22" letter-spacing="-0.02em">PokerStars</text>
+</svg>

@@ -108,9 +108,10 @@ export function guidePages(site) {
           <h2>Inclusão</h2>
           <p>Entra uma marca que conste da página de entidades licenciadas consultada, com a data de atualização de 3 de agosto de 2026. Cada ficha usa a entidade exploradora, os números de licença e as modalidades descritas nessa página. Não acrescentamos produtos que a lista não menciona.</p>
           <h2>Ordem</h2>
-          <p>As tabelas ordenam pelo menor número de licença da entidade. A licença n.º 001 aparece antes da n.º 002. Isto não é uma classificação de qualidade, de cotas, de catálogo ou de probabilidade de ganho. Não há estrelas, notas nem selo de “melhor”.</p>
-          <h2>O que não avaliamos</h2>
-          <p>Não abrimos contas de jogador para escrever estas páginas. Não publicamos bónus, requisitos de apostas, prazos de levantamento, catálogos de jogos nem probabilidades. Esses dados mudam e não fazem parte do registo que usamos como fonte. Publicá-los sem verificação seria publicidade disfarçada de facto.</p>
+          <p>As tabelas e os cartões ordenam pelo menor número de licença da entidade. A licença n.º 001 aparece antes da n.º 002. A posição não depende de acordos comerciais.</p>
+          <h2>Estrelas e ofertas nos cartões</h2>
+          <p>Nos cartões móveis, as estrelas (até 5) refletem apenas o âmbito registado no SRIJ, e não uma promessa de ganho nem testes subjetivos: 3,0 pontos base para licença ativa sem suspensões (2,5 se existir uma modalidade suspensa), +0,5 por duas classes de licença ativas, e até +1,5 consoante o número de modalidades autorizadas (4+, 6+ e 8+). Entidades totalmente suspensas ou com website brevemente disponível não recebem estrelas nem oferta.</p>
+          <p>Os textos de oferta são resumos indicativos das promoções públicas observadas nos operadores licenciados e podem mudar sem aviso prévio. Confirme sempre requisitos de aposta, prazos e termos completos no domínio oficial .pt antes de se registar.</p>
           <h2>Ligações</h2>
           <p>Quando existe botão de saída, o destino tem de ser o domínio oficial da marca licenciada. Se mais tarde for acrescentado um URL de afiliado, o domínio tem de ser o mesmo: a construção do site recusa hosts diferentes. Uma comissão, se existir, não muda a ordem. Atividades totalmente suspensas e o website indicado como “brevemente disponível” não recebem botão.</p>
           <h2>Atualização</h2>
