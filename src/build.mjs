@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url";
 import { guidePages } from "./guides.mjs";
 import { layout, siteIsIndexable } from "./layout.mjs";
 import {
-  byLicense,
   availableOnMobile,
   canLink,
   hostOf,
@@ -280,7 +279,7 @@ function listPage({ path, title, description, kicker, lede, prose, list, filterB
 }
 
 assertOperators(operators);
-const sorted = [...operators].sort(byLicense);
+const sorted = [...operators];
 
 const pages = [];
 
