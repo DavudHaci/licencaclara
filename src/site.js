@@ -6,6 +6,23 @@ toggle?.addEventListener("click", () => {
   toggle.setAttribute("aria-expanded", String(open));
 });
 
+function readGclid() {
+  const fromUrl = new URLSearchParams(window.location.search).get("gclid");
+  try {
+    if (fromUrl) sessionStorage.setItem("lc-gclid", fromUrl);
+    return fromUrl || sessionStorage.getItem("lc-gclid") || "";
+  } catch {
+    return fromUrl || "";
+  }
+}
+
+const gclid = readGclid();
+if (gclid) {
+  document.querySelectorAll("a[data-outbound]").forEach((link) => {
+    link.href = link.getAttribute("href") + encodeURIComponent(gclid);
+  });
+}
+
 const dialog = document.getElementById("age-dialog");
 const pending = { href: "" };
 
